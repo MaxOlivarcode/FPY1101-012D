@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cl.duoc.rentacar.controller.MainController"
+            prefWidth="980.0" prefHeight="580.0">
+
+    <top>
+        <Label text="Rent-a-Car — Registro de arriendos"
+               style="-fx-font-size: 18px; -fx-font-weight: bold;">
+            <padding>
+                <Insets top="14" right="16" bottom="10" left="16"/>
+            </padding>
+        </Label>
+    </top>
+
+    <left>
+        <VBox spacing="8" prefWidth="310.0">
+            <padding>
+                <Insets top="4" right="12" bottom="12" left="16"/>
+            </padding>
+
+            <Label text="Datos generales" style="-fx-font-weight: bold;"/>
+
+            <GridPane hgap="8" vgap="8">
+                <columnConstraints>
+                    <ColumnConstraints prefWidth="105"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+
+                <Label text="Tipo" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="cbTipo" promptText="Seleccione" maxWidth="Infinity"
+                          GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                <Label text="Patente" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtPatente" promptText="Ej: ABCD-12"
+                           GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                <Label text="Año" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtAnioFabricacion" promptText="2000 - 2026"
+                           GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                <Label text="Días (1 a 30)" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtDiasArriendo" promptText="1 - 30"
+                           GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+            </GridPane>
+
+            <CheckBox fx:id="chkElectrico" text="Vehículo eléctrico"/>
+            <CheckBox fx:id="chkTodoTerreno" text="Todo terreno (desmarcado = Uso urbano)"/>
+
+            <Separator/>
+
+            <Label text="Datos del Auto" style="-fx-font-weight: bold;"/>
+            <CheckBox fx:id="chkSeguroAdicional" text="Seguro adicional"/>
+
+            <Separator/>
+
+            <Label text="Datos de la Camioneta" style="-fx-font-weight: bold;"/>
+            <GridPane hgap="8" vgap="8">
+                <columnConstraints>
+                    <ColumnConstraints prefWidth="105"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+                <Label text="Carga (kg)" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtCapacidadCarga" promptText="Ej: 850"
+                           GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+            </GridPane>
+
+            <HBox spacing="8">
+                <padding>
+                    <Insets top="10"/>
+                </padding>
+                <Button fx:id="btnRegistrar" text="Registrar" onAction="#onRegistrar"
+                        style="-fx-background-color: #9ecae1; -fx-font-weight: bold;"/>
+                <Button fx:id="btnCancelar" text="Cancelar edición" onAction="#onCancelar" disable="true"/>
+            </HBox>
+        </VBox>
+    </left>
+
+    <center>
+        <VBox spacing="8">
+            <padding>
+                <Insets top="4" right="16" bottom="12" left="4"/>
+            </padding>
+
+            <TableView fx:id="tabla" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colId" text="ID" prefWidth="45"/>
+                    <TableColumn fx:id="colTipo" text="Tipo" prefWidth="90"/>
+                    <TableColumn fx:id="colPatente" text="Patente" prefWidth="90"/>
+                    <TableColumn fx:id="colAnio" text="Año" prefWidth="60"/>
+                    <TableColumn fx:id="colPropulsion" text="Motor" prefWidth="95"/>
+                    <TableColumn fx:id="colTerreno" text="Uso" prefWidth="95"/>
+                    <TableColumn fx:id="colDias" text="Días" prefWidth="55"/>
+                    <TableColumn fx:id="colTotal" text="Total arriendo" prefWidth="115"/>
+                </columns>
+            </TableView>
+
+            <HBox spacing="8">
+                <Button text="Editar" onAction="#onEditar"/>
+                <Button text="Eliminar" onAction="#onEliminar"/>
+            </HBox>
+        </VBox>
+    </center>
+
+    <bottom>
+        <VBox>
+            <padding>
+                <Insets top="0" right="16" bottom="12" left="16"/>
+            </padding>
+            <Label fx:id="lblMensaje" maxWidth="Infinity"
+                   style="-fx-padding: 8 10 8 10; -fx-background-color: #eef3f8; -fx-border-color: #a8c1d9;"/>
+        </VBox>
+    </bottom>
+</BorderPane>
